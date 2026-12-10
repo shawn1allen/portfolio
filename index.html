@@ -1,209 +1,397 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Shawn Allen is a web developer building thoughtful, responsive digital experiences." />
+  <meta name="theme-color" content="#f6f3ec" />
 
-  <!--CSS Styles -->
-  <link rel="stylesheet" href="assets/css/styles.css" />
-
-  <!-- Favicons -->
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
-  <link rel="shortcut icon" href="assets/images/logo.PNG">
-
-  <!-- Animate CSS CDN -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
   <title>Shawn Allen | Web Developer</title>
+
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>
+    (() => {
+      const savedTheme = localStorage.getItem("theme");
+      const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = savedTheme || preferredTheme;
+    })();
+  </script>
 </head>
 
 <body>
-  <!-- Navbar -->
-  <nav>
-    <h1>SHAWN ALLEN</h1>
-    <ul class="navigation">
-      <li><a href="#about" class="nav-link">About</a></li>
-      <li><a href="#skills" class="nav-link">Skills</a></li>
-      <li><a href="#projects" class="nav-link">Projects</a></li>
-      <li><a href="#contact" class="nav-link">Contact</a></li>
-    </ul>
-    <button class="burger-menu" id="burger-menu">
-      <ion-icon class="bars" name="menu-outline"></ion-icon>
-    </button>
-  </nav>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Hero Section -->
-  <section class="hero" id="about">
-    <span>
-      <img src="assets/images/test_image1.png" alt="Computer programmer cartoon image" loading="lazy"
-        class="hero-img" />
-    </span>
+  <header class="site-header" id="top">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Shawn Allen, home">
+        <span class="brand-mark" aria-hidden="true">SA</span>
+        <span class="brand-name">Shawn Allen</span>
+      </a>
 
-    <div class="bio animate__animated animate__shakeX">
-      <h2 class="bio-title">About Me</h2>
-      <p class="bio-text">
-        I am a skilled web developer with experience in creating and
-        maintaining websites and web applications. I possess strong
-        technical skills in programming languages such as HTML, CSS,
-        and JavaScript, as well as knowledge of web development frameworks
-        and tools. My passion for technology and problem-solving drives me
-        to stay up-to-date with the latest industry trends and advancements.
-      </p>
-    </div>
-  </section>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span>
+        <span></span>
+      </button>
 
-  <!-- More about 
-    <section class="more-about">
-      <h2>More About Me</h2>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis
-        nesciunt excepturi quos obcaecati incidunt voluptatem ipsam sunt ipsum,
-        autem deleniti cupiditate molestias quis unde quae totam porro dicta
-        iure animi inventore, veniam hic! Omnis nulla, delectus a voluptatibus
-      </p>
-      <p>
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Consequuntur
-        nostrum dolor minus, libero delectus praesentium perferendis
-      </p>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Vero,
-        consequuntur labore? Ea totam voluptas amet!
-      </p>
-    </section>-->
+      <div class="nav-panel" id="primary-menu">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="#work">Work</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#skills">Capabilities</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
 
-  <!-- Skills section -->
-  <section class="skills" id="skills">
-    <h2 class="skill-header">My Top Skills</h2>
-
-    <div class="skills-wrapper">
-      <div class="first-set animate__animated animate__pulse">
-        <img src="assets/icons/icons8-html-5.svg" alt="" loading="lazy" class="icon icon-card" />
-        <img src="assets/icons/icons8-css3.svg" alt="" loading="lazy" class="icon icon-card" />
-        <img src="assets/icons/icons8-javascript.svg" alt="" loading="lazy" class="icon icon-card" />
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+            <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+            </svg>
+          </button>
+          <a class="button button-small" href="#contact">Let's talk</a>
+        </div>
       </div>
+    </nav>
+  </header>
 
-      <div class="second-set animate__animated animate__pulse">
-        <img src="assets/icons/icons8-bootstrap.svg" alt="" loading="lazy" class="icon icon-card" />
-        <img src="assets/icons/icons8-react-native.svg" alt="" loading="lazy" class="icon icon-card" />
-        <img src="assets/icons/icons8-git.svg" alt="" loading="lazy" class="icon icon-card" />
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects section -->
-  <section class="projects" id="projects">
-    <h2 class="projects-title">Some of my Recent Projects</h2>
-    <div class="projects-container">
-      <div class="project-container project-card">
-        <img src="assets/images/artistic-uncertainty.PNG" alt="artistic uncertainty" loading="lazy" class="project-pic" />
-        <h3 class="project-title">Artistic Uncertainty</h3>
-        <p class="project-details">
-          Artistic Uncertainty is a collaborative project designed to enhance teamwork skills. Our team developed a unique 
-          user interface that randomly paints a grid and simulates multiple grids being painted simultaneously. We worked 
-          together to record statistics such as the number of grid spaces painted in each color, minimums, maximums, and 
-          the percentage of grids filled before running out of paint or other stopping criterion. This project not only showcases my technical abilities 
-          but also highlights my experience in effective communication, coordination, and collaboration within a team.
+  <main id="main-content">
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Web developer · Problem solver</p>
+        <h1 id="hero-title">I build clear, useful digital <em>experiences.</em></h1>
+        <p class="hero-intro">
+          I'm Shawn, a developer focused on thoughtful interfaces, reliable code, and
+          the details that make websites feel effortless to use.
         </p>
-        <a href="https://artistic-uncertainty.shawnallen.dev/" target="_blank" class="project-link">Check it Out</a>
-      </div>
-      <div class="project-container project-card">
-        <img src="assets/images/blog-post.PNG" alt="mern-application" loading="lazy" class="project-pic" />
-        <h3 class="project-title">M.E.R.N. Blog Post Application</h3>
-        <p class="project-details">
-          My MERN (MongoDB, Express, React, Node) blog post application is a full-stack web application that allows users to 
-          create, edit, and delete blog posts. It combines the power of the MERN stack to provide a seamless and efficient 
-          solution for managing and displaying blog content.
-        </p>
-        <a href="https://blog.shawnallen.dev" target="_blank" class="project-link">Check it Out</a>
-      </div>
-      <div class="project-container project-card">
-        <img src="assets/images/netflixClone.png" alt="netflix-clone" loading="lazy" class="project-pic" />
-        <h3 class="project-title">Netflix Clone</h3>
-        <p class="project-details">
-          My Netflix clone landing page is a well-designed, user-friendly interface that mimics the popular streaming service. 
-          Using HTML and CSS, I created a visually appealing and responsive layout that works seamlessly across devices. This 
-          project highlights my web development skills and attention to detail.
-        </p>
-        <a href="https://shawn1allen.github.io/Netflix-Clone/" target="_blank" class="project-link">Check it Out</a>
-      </div>
-      
-      <div class="project-container project-card">
-        <img src="assets/images/card-search.PNG" alt="card-search" loading="lazy" class="project-pic" />
-        <h3 class="project-title">MTG Card Search Engine</h3>
-        <p class="project-details">
-          Magic: The Gathering is a popular collectible card game that has a vast array of cards. My application uses 
-          an API provided by Wizards of the Coast to access the database of 
-          Magic: The Gathering cards. This allows users to search for specific cards based on the name attribute, but 
-          new features are coming soon. These features include advanced filtering and searches, as well as creating a 
-          deck builder. 
-
-        </p>
-        <a href="https://mtgsearchengine.shawnallen.dev" target="_blank" class="project-link">Check it Out</a>
+        <div class="hero-actions">
+          <a class="button" href="#work">
+            Explore my work
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a class="text-link" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
 
-      
-      
-    </div>
-  </section>
-
-  <!-- Contact section -->
-  <section class="contact" id="contact">
-    <h2>Get In Touch With Me</h2>
-    <div class="contact-form-container">
-      <div class="contact-form">
-        <form action="https://formspree.io/f/mbjejeny" method="POST">
-          <div class="form-control">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="sender-name" placeholder="Enter Your Name" class="input-field"
-              required />
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-frame">
+          <span class="hero-label">Currently building</span>
+          <p>Useful products with a strong point of view.</p>
+          <div class="hero-code">
+            <span>&lt;ideas</span>
+            <span>+</span>
+            <span>craft /&gt;</span>
           </div>
-          <div class="form-control">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="sender-email" placeholder="Enter Your Email" class="input-field"
-              required />
-          </div>
-          <div class="form-control">
-            <label for="message">Message</label>
-            <textarea id="message" cols="60" rows="10" placeholder="Enter Your Message" name="message"
-              class="input-field" required></textarea>
-          </div>
-          <input type="submit" value="Submit" id="submit-btn" class="submit-btn" />
-        </form>
+        </div>
+        <div class="hero-orbit hero-orbit-one"></div>
+        <div class="hero-orbit hero-orbit-two"></div>
       </div>
+
+      <div class="hero-footnote">
+        <span>Based in the United States</span>
+        <span>Available for thoughtful collaborations</span>
+      </div>
+    </section>
+
+    <section class="work section" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 id="work-title">Projects built to <em>work well.</em></h2>
+        </div>
+        <p>
+          A mix of full-stack applications, interface experiments, and responsive
+          front-end builds.
+        </p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card project-card-featured">
+          <a class="project-image" href="https://blog.shawnallen.dev" target="_blank" rel="noopener noreferrer"
+            aria-label="Visit M.E.R.N. Blog Post Application">
+            <img src="assets/images/blog-post.PNG" alt="M.E.R.N. Blog Post Application dashboard" loading="lazy" />
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="project-content">
+            <div class="project-meta">
+              <span>Full-stack application</span>
+              <span>Featured</span>
+            </div>
+            <h3>M.E.R.N. Blog Post Application</h3>
+            <p>
+              A complete publishing workflow for creating, editing, and managing blog
+              content, built around a responsive React interface and a Node-powered API.
+            </p>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li>MongoDB</li>
+              <li>Express</li>
+              <li>React</li>
+              <li>Node.js</li>
+            </ul>
+            <a class="text-link" href="https://blog.shawnallen.dev" target="_blank" rel="noopener noreferrer">
+              View live project <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="project-image" href="https://artistic-uncertainty.shawnallen.dev/" target="_blank"
+            rel="noopener noreferrer" aria-label="Visit Artistic Uncertainty">
+            <img src="assets/images/artistic-uncertainty.PNG" alt="Artistic Uncertainty application interface"
+              loading="lazy" />
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="project-content">
+            <div class="project-meta">
+              <span>Collaborative experiment</span>
+              <span>Team project</span>
+            </div>
+            <h3>Artistic Uncertainty</h3>
+            <p>
+              A collaborative visualization that turns random painting behavior into
+              shared statistics, patterns, and team-driven experiments.
+            </p>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li>JavaScript</li>
+              <li>Data visualization</li>
+              <li>Collaboration</li>
+            </ul>
+            <a class="text-link" href="https://artistic-uncertainty.shawnallen.dev/" target="_blank"
+              rel="noopener noreferrer">
+              View live project <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="project-image" href="https://mtgsearchengine.shawnallen.dev" target="_blank"
+            rel="noopener noreferrer" aria-label="Visit MTG Card Search Engine">
+            <img src="assets/images/card-search.PNG" alt="MTG Card Search Engine interface" loading="lazy" />
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="project-content">
+            <div class="project-meta">
+              <span>API integration</span>
+              <span>Data-driven</span>
+            </div>
+            <h3>MTG Card Search Engine</h3>
+            <p>
+              A focused card discovery tool that connects to the Magic: The Gathering
+              API and presents complex data through a fast, approachable search flow.
+            </p>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li>JavaScript</li>
+              <li>REST API</li>
+              <li>Responsive UI</li>
+            </ul>
+            <a class="text-link" href="https://mtgsearchengine.shawnallen.dev" target="_blank"
+              rel="noopener noreferrer">
+              View live project <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="project-image" href="https://shawn1allen.github.io/Netflix-Clone/" target="_blank"
+            rel="noopener noreferrer" aria-label="Visit Netflix Clone">
+            <img src="assets/images/netflixClone.png" alt="Netflix-inspired landing page" loading="lazy" />
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="project-content">
+            <div class="project-meta">
+              <span>Front-end build</span>
+              <span>Responsive</span>
+            </div>
+            <h3>Netflix Clone</h3>
+            <p>
+              A polished streaming landing page focused on responsive layouts,
+              visual rhythm, and careful reproduction of a familiar interface.
+            </p>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Responsive design</li>
+            </ul>
+            <a class="text-link" href="https://shawn1allen.github.io/Netflix-Clone/" target="_blank"
+              rel="noopener noreferrer">
+              View live project <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image project-image-static">
+            <img src="assets/images/expenseTracker.png" alt="Expense tracker application interface" loading="lazy" />
+            <span class="project-status">Portfolio preview</span>
+          </div>
+          <div class="project-content">
+            <div class="project-meta">
+              <span>Personal finance tool</span>
+              <span>Recent</span>
+            </div>
+            <h3>Expense Tracker</h3>
+            <p>
+              A practical interface for recording expenses and understanding where money
+              goes, with an emphasis on clear information and fast entry.
+            </p>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li>JavaScript</li>
+              <li>Data entry</li>
+              <li>UI design</li>
+            </ul>
+            <span class="project-note">Live link coming soon</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image project-image-static">
+            <img src="assets/images/greenyEarth.png" alt="Greeny Earth environmental application" loading="lazy" />
+            <span class="project-status">Portfolio preview</span>
+          </div>
+          <div class="project-content">
+            <div class="project-meta">
+              <span>Environmental concept</span>
+              <span>Recent</span>
+            </div>
+            <h3>Greeny Earth</h3>
+            <p>
+              An environmental awareness concept designed to make sustainable actions
+              approachable through approachable content and inviting visual storytelling.
+            </p>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Visual design</li>
+            </ul>
+            <span class="project-note">Live link coming soon</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="about-number" aria-hidden="true">01</div>
+      <div class="about-copy">
+        <p class="eyebrow">A little about me</p>
+        <h2 id="about-title">Curious by nature. <em>Intentional by design.</em></h2>
+        <div class="about-columns">
+          <p>
+            I’m a web developer who enjoys turning complex ideas into clear, useful
+            experiences. My approach combines practical engineering with an eye for
+            structure, usability, and the small details that make an interface feel right.
+          </p>
+          <p>
+            I’m most energized by projects where I can learn, collaborate, and improve
+            something meaningful—from a first sketch to a polished, working product.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills section" id="skills" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Capabilities</p>
+          <h2 id="skills-title">A practical toolkit for <em>building well.</em></h2>
+        </div>
+        <p>
+          I work across the product surface, from interface details and responsive
+          layouts to application logic and data.
+        </p>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-group">
+          <span class="skill-number">01</span>
+          <h3>Front-end</h3>
+          <ul>
+            <li>HTML &amp; semantic markup</li>
+            <li>CSS &amp; responsive design</li>
+            <li>JavaScript</li>
+            <li>React</li>
+          </ul>
+        </article>
+        <article class="skill-group">
+          <span class="skill-number">02</span>
+          <h3>Back-end</h3>
+          <ul>
+            <li>Node.js</li>
+            <li>Express</li>
+            <li>MongoDB</li>
+            <li>REST APIs</li>
+          </ul>
+        </article>
+        <article class="skill-group">
+          <span class="skill-number">03</span>
+          <h3>Workflow</h3>
+          <ul>
+            <li>Git &amp; GitHub</li>
+            <li>Responsive testing</li>
+            <li>Accessibility</li>
+            <li>Problem solving</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-copy">
+        <p class="eyebrow">Have a project in mind?</p>
+        <h2 id="contact-title">Let's make something <em>worth using.</em></h2>
+        <p>
+          Tell me what you're building, where you're stuck, or what you'd like to
+          improve. I'll get back to you as soon as I can.
+        </p>
+        <div class="contact-links">
+          <a href="https://github.com/shawn1allen" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/shawn-allen-ab9873196/" target="_blank"
+            rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+
+      <form class="contact-form" action="https://formspree.io/f/mbjejeny" method="POST">
+        <div class="form-field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required />
+        </div>
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+        </div>
+        <button class="button button-submit" type="submit">
+          Send message
+          <span aria-hidden="true">↗</span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="brand footer-brand" href="#top" aria-label="Back to top">
+        <span class="brand-mark" aria-hidden="true">SA</span>
+        <span class="brand-name">Shawn Allen</span>
+      </a>
+      <p>Building thoughtful digital experiences.</p>
     </div>
-  </section>
-
-  <!-- Social accounts - Fixed to the right -->
-  <div class="socials">
-    <a href="https://twitter.com/" target="_blank"><img src="assets/icons/icons8-twitter-circled.gif" alt="Twitter"
-        loading="lazy" class="socicon" /></a>
-    <a href="https://www.instagram.com/" target="_blank"><img src="assets/icons/icons8-instagram.gif" alt="Instagram"
-        loading="lazy" class="socicon" /></a>
-    <a href="https://www.linkedin.com/in/shawn-allen-ab9873196/" target="_blank"><img
-        src="assets/icons/icons8-linkedin-circled.gif" alt="Linkedin" loading="lazy" class="socicon" /></a>
-    <a href="https://github.com/shawn1allen" target="_blank"><img src="assets/icons/icons8-github.gif" alt="Github"
-        class="socicon" /></a>
-  </div>
-
-  <!-- Scroll to top -->
-  <i class="scroll-up" id="scroll-up"><img src="assets/icons/icons8-upward-arrow.gif" class="socicon up-arrow"
-      alt="" /></i>
-
-  <!-- Footer section -->
-  <footer>
-    <p class="copy">&copy; Copyright 2024</p>
-    <p class="copy">
-      Built by Shawn Allen</a>
-    </p>
+    <div class="footer-meta">
+      <p>&copy; <span id="copyright-year">2026</span> Shawn Allen</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
   </footer>
 
-  <!-- Website scripts -->
   <script src="assets/js/app.js"></script>
-
-  <!-- Ion icons scripts -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 </body>
 
 </html>

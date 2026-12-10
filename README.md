@@ -1,26 +1,24 @@
-# DEVELOPER PORTFOLIO
+# Developer Portfolio
 
-https://www.shawnallen.dev/
+Personal portfolio for Shawn Allen, built with semantic HTML, modern CSS, and vanilla JavaScript.
 
-## Author
+## Local development
 
-Shawn Allen
+Open `index.html` directly in a browser or serve the repository with any static file server.
 
-## Tech Stack
+## Structure
 
-**Client:** HTML, CSS, JavaScript
+- `index.html` contains the page structure and project content.
+- `assets/css/styles.css` contains the responsive design system and theme styles.
+- `assets/js/app.js` handles the mobile navigation, theme preference, and active section state.
+- `assets/images/` contains project screenshots.
+- `assets/icons/` contains favicons and legacy icon assets.
 
-## Tools Used
+## Features
 
-Below are the list of tools used, and the precise things they were used for:
-
-- [Ion Icons](https://ionic.io/ionicons) for hambuger menu bar
-- [Icon8](https://icons8.com/) for animated icons and skills icons
-- [Animate CSS](https://animate.style/) for bio text animation
-- [Formspree](https://formspree.io/) for contact form submision and straight delivery to Gmail
-
-## Folder Structure
-
-The index.html and readme files are in the root folder
-
-The assets folder contains the CSS and JavaScript files, all images and icons used, in their respective folders.
+- Responsive one-page layout
+- Light and dark themes with saved preference
+- Accessible navigation and keyboard interactions
+- Reduced-motion support
+- Formspree contact form
+- Six-project portfolio grid
